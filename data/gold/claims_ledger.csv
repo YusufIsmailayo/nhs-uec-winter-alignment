@@ -1,0 +1,50 @@
+claim,computed,in_text,ok
+57 of 87 ambulances waited more than an hour (1 Dec),57 of 87,57 of 87,True
+"national flu, week to 29 Nov: 3,834","3,834","3,834",True
+...including 139 in critical care,139,139,True
+"same week of 2025: 1,717","1,717","1,717",True
+...69 in critical care,69,69,True
+"incident week national flu: 5,793 a day","5,793","5,793",True
+W-1 exists for beds in five winters,5,5,True
+...and for flu in four,4,4,True
+37 trusts closest in size (peers excluding SaTH),37,37,True
+SaTH flu per 100 beds: 3.9,3.9,3.9,True
+"of 95 weeks, only three were higher",3 higher of 95,3 higher of 95,True
+national median flu per 100 beds: 5.0,5.0,5.0,True
+87 trusts had more flu per bed,87,87,True
+SaTH 88th of 128 on flu,88 of 128,88 of 128,True
+SaTH occupancy 95%,95%,95%,True
+national median occupancy 95%,95%,95%,True
+SaTH 64th of 128 on occupancy,64 of 128,64 of 128,True
+critical care occupancy rank (well below middle),108 of 124,108 of 124,True
+long-stay rank (well below middle),110 of 128,110 of 128,True
+escalation beds rank (a little above middle),40 of 128,40 of 128,True
+"no diverts, closures or norovirus closures in W0",0 0 0,0 0 0,True
+56 empty G&A beds at 8am on 1 Dec,56,56,True
+...the most of any day in the fortnight,2026-12-01,2026-12-01,True
+342 of 683 handovers over an hour in W0,342 of 683,342 of 683,True
+national median handover share 7%,7%,7%,True
+SaTH 2nd of 119,2 of 119,2 of 119,True
+first of the 38 trusts its size,1 of 38,1 of 38,True
+61 other trusts at least as full as SaTH,61,61,True
+...their median handover share 7%,7%,7%,True
+...36 of them under 10%,36,36,True
+57 weeks since 2023-24,57,57,True
+42 of them in worst ten,42,42,True
+26 in worst five,26,26,True
+only two trusts in the worst ten more often,2,2,True
+older definition: 29 of 56 weeks in worst ten,29 of 56,29 of 56,True
+incident week 4th worst of 57,4 of 57,4 of 57,True
+1 Dec: 66%,66%,66%,True
+"2 Dec: 66 of 102, 65%","66 of 102, 65%","66 of 102, 65%",True
+4th and 5th worst of 399 days,4 and 5 of 399,4 and 5 of 399,True
+on 2 Dec no trust with 50+ handovers had a higher share,1,1,True
+"...among trusts with 10+, only Wye Valley higher: 28 of 40",Wye Valley: 28 of 40,Wye Valley: 28 of 40,True
+"3 Dec: 27 of 105, 26%","27 of 105, 26%","27 of 105, 26%",True
+about 100 handovers a day (W0 mean),98,98,True
+trust rows add up exactly: 99.57%,99.57%,99.57%,True
+occupancy level with the national median (within 0.1 points),True,True,True
+a typical SaTH week since 2023-24: about one in three (median),36%,36%,True
+Yeovil footnote: about 375 beds a day in 2022-23,375,375,True
+"5,793 the highest weekly flu figure since flu beds were first counted",1 of 95,1 of 95,True
+"the gate rebuilt all five published flu figures, incident week included",5,5,True

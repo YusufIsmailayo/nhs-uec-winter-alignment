@@ -1,0 +1,25 @@
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+outreach/
+
+# --- Never commit: secrets, working notes, drafts, private folders ---
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+token*.json
+.streamlit/secrets.toml
+HANDOFF*.md
+*handoff*
+social/
+Claude outputs/
+writing/
+drafts/
+article/
+_local/
+
+# --- Derived: notebook 02 rebuilds it from data/bronze ---
+data/silver/

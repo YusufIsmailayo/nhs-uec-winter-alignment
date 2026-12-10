@@ -1,0 +1,63 @@
+# Seven winters of UEC sitreps, aligned by week
+
+On 1 December 2026 the Shrewsbury and Telford Hospital NHS Trust (SaTH) declared a critical incident across both its hospitals, the Royal Shrewsbury and the Princess Royal in Telford, citing severe pressure on urgent and emergency care; local NHS leaders linked the demand to flu and other winter illnesses. It was stood down on the morning of 3 December ([Shropshire Live, 1 Dec](https://www.shropshirelive.com/news/2026/12/01/shrewsbury-and-telford-hospitals-declare-critical-incident-due-to-severe-ae-demand/); [3 Dec](https://www.shropshirelive.com/news/2026/12/03/critical-incident-stood-down-at-shropshires-main-hospitals/); [Shropshire Star, 1 Dec](https://www.shropshirestar.com/news/shropshire-hospital-trust-declares-critical-incident-9384997); [3 Dec](https://www.shropshirestar.com/news/health/critical-incident-at-shropshire-hospitals-stood-down-but-still-incredibly-busy-9434122)). The sitrep is trust-level, which matches the incident's scope. Its code in the data is RXW. I want to know where that week sits: against SaTH's own earlier winters, against every other trust in the same week, and against similar trusts. That needs every winter of NHS England's Urgent and Emergency Care daily sitrep lined up on the same calendar point, which the published files do not do: each winter's collection starts on a different date.
+
+This repository holds the files as downloaded, then parses, checks and aligns them, rebuilds the published headline before anything else is written, and ranks SaTH's week.
+
+## Where SaTH's week sits
+
+![SaTH against all acute trusts, by week from 1 December](data/gold/charts/sath_vs_trusts_by_week.png)
+
+| In W0 2026 (30 Nov to 6 Dec) | SaTH | Nationally | Among 38 similar-sized trusts |
+|---|---|---|---|
+| Handovers over 60 minutes | 50% | 2nd of 119 (median 7%) | 1st |
+| G&A bed occupancy | 95% | 64th of 128 (median 95%) | 18th |
+| Flu patients per 100 G&A beds | 3.9 | 88th of 128 (median 5.0) | 26th |
+| Patients in 21+ days, per 100 occupied beds | 13.3 | 110th of 128 (median 18.4) | 36th |
+| Escalation beds, share of G&A beds | 3% | 40th of 128 | 15th |
+| Adult critical care occupancy | 61% | 108th of 124 | 31st |
+
+Rank 1 = most pressure. One measure stands out, ambulance handovers, and it is SaTH's normal: the trust was in England's worst ten in 42 of 57 weeks since the handover definition changed in 2023-24. The week was 4th worst of those 57. The days were worse: 66% and 65% of handovers took over an hour on 1 and 2 December, SaTH's 4th and 5th worst days of 399, before falling to 26% on 3 December, the morning the incident was stood down. Flu was SaTH's 4th highest week of 95 but below the national median. None of this shows why the incident was declared; see notebook 04 for what the data cannot show.
+
+## The data layer
+
+| Question | Result |
+|---|---|
+| Can I rebuild the published flu figures from the trust rows? | Yes, all five, with zero residual: 3,834 a day in the week to 29 November 2026 (139 in critical care), against 1,717 (69) in the same week of 2025; and 5,793 a day in the incident week, 30 November to 6 December 2026. They only rebuild as **G&A plus critical care** flu beds across **all acute trusts**; G&A alone gives 3,695 for the week to 29 November. Sources: NHS England news releases of [3 December](https://www.england.nhs.uk/2026/12/early-flu-surge-sees-record-cases-as-nhs-urges-people-to-get-vaccinated/) and [10 December 2026](https://www.england.nhs.uk/2026/12/huge-flu-jump-heaps-pressure-on-nhs/) for 3,834 and 5,793; [ITV News (PA), 3 December 2026](https://www.itv.com/news/2026-12-03/hospital-admissions-for-flu-double-compared-to-same-time-last-year) for 139, 1,717 and 69. |
+| Do the trust rows add up to each file's ENGLAND row? | 99.57% of 26,180 sheet-column-days exactly. Every sitrep sheet matches; the gaps are in the ambulance handover files, at most 4 handovers on about 1 day in 20. |
+| What does "same week" mean? | I anchor every winter on W0, the Monday-to-Sunday week containing 1 December. NHS England's "same week last year" for 2025 (24 to 30 November) is W-1 on that scheme, so the published comparison and mine agree. |
+| Which weeks exist in every winter? | W0 onwards. W-1 exists for beds in five winters and for flu and handovers in four, so comparisons start at W0. |
+| Is SaTH in every file? | Yes: every sheet, every winter, 2020-21 to 2026-27. |
+
+## Running it
+
+Python 3.10 or later: `pip install -r requirements.txt`.
+
+`data/bronze` holds the files exactly as downloaded on 10 December 2026, with a SHA-256 and source URL for each in `data/bronze/manifest.tsv`. NHS England replaces the 2026-27 files every Thursday during winter, so a fresh download from those URLs will not match the manifest after 10 December; the committed copies are what every figure here was built from. `data/silver` is not committed: notebook 02 rebuilds it in about a minute and a half.
+
+Run the notebooks in order from `notebooks/`, or all at once with `jupyter nbconvert --to notebook --execute --inplace notebooks/0*.ipynb`:
+
+1. `01_bronze_manifest` recomputes every hash and stops if a file has changed since download.
+2. `02_silver_tables` parses every sheet into one long table, checks it against itself, maps column labels to measures, and writes the trust-day table with week numbers.
+3. `03_reconciliation_gate` rebuilds the published flu figures from trust rows. It stops if they do not reconcile.
+4. `04_sath_w0_ranking` builds weekly rates per trust, ranks SaTH's W0 against its own weeks, all acute trusts and similar-sized trusts, looks at the incident days, and draws both charts.
+5. `05_claims_ledger` recomputes every figure in the article and stops if any differs from the text.
+6. `06_sensitivity` reruns every ranking under other reasonable rules (acute-trust cut-off 50 to 200 beds, handover minimum 20 to 100, peer band ±10% to ±50%) and the two parser decisions, and stops if a finding changes.
+
+Shared parsers are in `src/common.py`; `src/build_notebooks.py` regenerates the notebooks.
+
+## Things the files do that the parser has to handle
+
+- **Sheet layouts change every winter.** 2021-22 has adult and paediatric G&A sheets but no total, so I add the two. Core and escalation beds start in 2023-24. The date row sits in a different place in the 2020-21 G&A and critical care sheets, and in the newer ambulance files a group label row sits between the date and the column label. The measure map in notebook 02 shows which column fed which measure in every winter.
+- **Ambulance handovers change definition.** To 2022-23 the sitrep counts arrivals by ambulance and delays over 60 minutes. From 2023-24 a separate collection counts all handovers, ED and non-ED, with the share over 60 minutes of those with a known time. I keep these as two measures (`amb_v1_*`, `amb_v2_*`) and do not join them into one series.
+- **Mergers.** In 2022-23 Yeovil's code carries a footnote marker (`RA4*`); missing it made the trust rows about 375 beds short of the England total on 139 of 140 days. In 2020-21 two Sussex trusts share the code RYR ahead of their April 2021 merger; I add them, matching later winters.
+
+## Limits
+
+- The 3 December 2026 file the headline came from has been replaced by the 10 December file and is not in the Internet Archive. The figures still rebuild exactly, so that week was not revised enough to move them, but I have not seen the original bytes.
+- The sitrep is management information with minimal validation, in NHS England's description, and each weekly file replaces the last, so earlier days can change. The ambulance guidance allows corrections for up to 14 days. The latest week in any file is the least settled.
+- Flu beds are beds occupied by patients with flu on the day, not admissions.
+- There are no flu figures for 2020-21; the flu sheet starts in 2021-22.
+- The rules in notebook 04 (100+ G&A beds for an acute trust, 50+ handovers for a handover rate, peers within 25% of SaTH's bed base) were set before ranking, but they are choices. A different peer band changes the peer ranks, not the national ones. The 50-handover minimum is applied per week for weekly rates and per day for daily ranks, so the daily national ranks only cover trusts with 50+ handovers that day. On 2 December 2026 SaTH is first on that basis; with no minimum, Wye Valley (28 of 40) and a trust with a single handover rank above it. Notebook 06 reruns the rankings under 16 alternative rules: denominators move with the acute-trust cut-off (121 to 130 trusts), but SaTH's positions hold, and the handover, flu and occupancy findings hold in every variant.
+- Daily handover rates rest on about 100 handovers a day at SaTH and are noisy. The ambulance guidance says the latest day may be incomplete when first submitted.
+- The 2020-21 G&A and critical care sheets carry a second, partial date row above the one I use. It labels only the first seven days (1 to 7 November 2020, one day earlier than the main row) and nothing after. I use the full row nearest the column labels, which ends on 4 April 2021 like every other 2020-21 sheet. The choice could only affect 2 to 8 November 2020, a week no result here uses.

@@ -42,7 +42,10 @@ on 2 Dec no trust with 50+ handovers had a higher share,1,1,True
 "...among trusts with 10+, only Wye Valley higher: 28 of 40",Wye Valley: 28 of 40,Wye Valley: 28 of 40,True
 "3 Dec: 27 of 105, 26%","27 of 105, 26%","27 of 105, 26%",True
 about 100 handovers a day (W0 mean),98,98,True
-trust rows add up exactly: 99.57%,99.57%,99.57%,True
+"trust rows: 26,180 daily England totals checked","26,180","26,180",True
+...112 did not match exactly,112,112,True
+"...all in older ambulance files, none by more than four handovers","['ambulance'] ['2022-23', '2023-24', '2024-25', '2025-26'] 4","['ambulance'] ['2022-23', '2023-24', '2024-25', '2025-26'] 4",True
+...this winter's files match exactly,0,0,True
 occupancy level with the national median (within 0.1 points),True,True,True
 a typical SaTH week since 2023-24: about one in three (median),36%,36%,True
 Yeovil footnote: about 375 beds a day in 2022-23,375,375,True

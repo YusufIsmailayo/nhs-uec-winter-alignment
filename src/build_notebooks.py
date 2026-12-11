@@ -445,7 +445,10 @@ worst10 = v2[v2.r <= 10].groupby('org_code').size()
 d = pd.Timestamp
 # national flu, full weeks only, for the record claim
 ef = eng[(eng.org_code == c.ENG_ALL) & eng.flu_ga.notna()].assign(all_flu=lambda x: x.flu_ga + x.flu_cc.fillna(0))
-flu_weeks = ef.groupby(['winter', 'week']).agg(days=('date', 'nunique'), mean=('all_flu', 'mean')).query('days == 7')"""),
+flu_weeks = ef.groupby(['winter', 'week']).agg(days=('date', 'nunique'), mean=('all_flu', 'mean')).query('days == 7')
+# the trust-sum check from notebook 02: cells that did not match their file's England total exactly
+sum_check = pd.read_parquet(c.SILVER / 'trust_sum_check.parquet')
+sum_check['not_exact'] = (sum_check.cells * (1 - sum_check.exact_share)).round().astype(int)"""),
     ("code", """claims = [
     # (claim as written, value from the tables, how it is rounded for the text)
     ('57 of 87 ambulances waited more than an hour (1 Dec)', f"{int(day.loc[d('2026-12-01'), 'amb_v2_over60'])} of {int(day.loc[d('2026-12-01'), 'amb_v2_known'])}", '57 of 87'),
@@ -491,7 +494,12 @@ flu_weeks = ef.groupby(['winter', 'week']).agg(days=('date', 'nunique'), mean=('
     ('...among trusts with 10+, only Wye Valley higher: 28 of 40', '; '.join(f"{r.org_name.split(' NHS')[0]}: {int(r.amb_v2_over60)} of {int(r.amb_v2_known)}" for r in td[(td.date == d('2026-12-02')) & (td.amb_v2_known >= 10) & (td.amb_v2_over60 / td.amb_v2_known > tdays.loc[d('2026-12-02'), 'h'])].itertuples()), 'Wye Valley: 28 of 40'),
     ('3 Dec: 27 of 105, 26%', f"{int(day.loc[d('2026-12-03'), 'amb_v2_over60'])} of {int(day.loc[d('2026-12-03'), 'amb_v2_known'])}, {tdays.loc[d('2026-12-03'), 'h']:.0%}", '27 of 105, 26%'),
     ('about 100 handovers a day (W0 mean)', f"{day[day.index >= d('2026-11-30')].amb_v2_known.mean():.0f}", '98'),
-    ('trust rows add up exactly: 99.57%', f"{pd.read_parquet(c.SILVER / 'trust_sum_check.parquet').pipe(lambda x: (x.cells * x.exact_share).sum() / x.cells.sum()):.2%}", '99.57%'),
+    ('trust rows: 26,180 daily England totals checked', f"{int(sum_check.cells.sum()):,}", '26,180'),
+    ('...112 did not match exactly', str(int(sum_check.not_exact.sum())), '112'),
+    ('...all in older ambulance files, none by more than four handovers',
+     f"{sorted(sum_check[sum_check.not_exact > 0].source.unique())} {sorted(sum_check[sum_check.not_exact > 0].winter.unique())} {int(sum_check.max_abs_diff.max())}",
+     "['ambulance'] ['2022-23', '2023-24', '2024-25', '2025-26'] 4"),
+    ("...this winter's files match exactly", str(int(sum_check[sum_check.winter == '2026-27'].not_exact.sum())), '0'),
     ('occupancy level with the national median (within 0.1 points)', str(bool(abs(w0.occupancy - now.occupancy.median()) < 0.001)), 'True'),
     ('a typical SaTH week since 2023-24: about one in three (median)', f"{v2[v2.org_code == c.SATH].handover_60_v2.median():.0%}", '36%'),
     ('Yeovil footnote: about 375 beds a day in 2022-23', str(int(round(td[(td.winter == '2022-23') & (td.org_code == 'RA4')].ga_open.mean() / 5) * 5)), '375'),
@@ -621,6 +629,18 @@ assert grid['occupancy rank'].between(grid['occupancy of'] / 3, 2 * grid['occupa
 assert (grid['in worst ten'] > grid['weeks since 2023-24'] / 2).all() and (grid['trusts in worst ten more often'] <= 2).all()
 assert (grid['W0 rank of own weeks'] <= 5).all()
 print('All weekly findings hold under all', len(grid), 'variants.')"""),
+    ("md", "## Worst-ten counts, allowing for weeks reported\n"
+           "'Only two trusts appear in the worst ten more often' counts weeks. A trust that reported for fewer weeks has fewer chances, "
+           "so I also rank by the share of each trust's own eligible weeks, and check the two rankings agree."),
+    ("code", """v2 = wk_base[wk_base.acute].dropna(subset=['handover_60_v2']).copy()
+v2['r'] = v2.groupby(['winter', 'week']).handover_60_v2.rank(ascending=False, method='min')
+elig = v2.groupby('org_code').agg(weeks=('r', 'size'), worst_ten=('r', lambda s: int((s <= 10).sum())), name=('org_name', 'last'))
+elig['share'] = elig.worst_ten / elig.weeks
+sath = elig.loc[c.SATH]
+above = elig[elig.share > sath.share]
+print(int((elig.weeks == elig.weeks.max()).sum()), 'of', len(elig), 'trusts reported all', elig.weeks.max(), 'weeks; SaTH', sath.worst_ten, 'of', sath.weeks)
+assert len(above) == 2 and set(above.index) == set(elig[elig.worst_ten > sath.worst_ten].index), 'share and count rankings disagree'
+above.assign(share=above.share.round(2))"""),
     ("md", "## The 2 December national rank depends on the daily minimum\n"
            "The article says that among trusts with at least 50 handovers that day, none had a higher share than SaTH, and "
            "that among trusts with ten or more, only Wye Valley's was higher. This table shows why the threshold has to be stated."),

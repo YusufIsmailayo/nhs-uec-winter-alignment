@@ -46,6 +46,10 @@ Run the notebooks in order from `notebooks/`, or all at once with `jupyter nbcon
 
 Shared parsers are in `src/common.py`; `src/build_notebooks.py` regenerates the notebooks.
 
+### Revision check, 17 December 2026
+
+NHS England's 17 December files replace the 2026-27 workbooks: UEC sitrep `Web-FIle-Timeseries-UEC-Daily-SitRep-56twA.xlsx` (545,832 bytes, SHA-256 `aff4518fedde2d2952586d7d6e594e74e89365db30c2f45a9491e9b648047fb3`) and ambulance collection `Web-File-Timeseries-Ambulance-Collection-72PKt1.xlsx` (389,293 bytes, SHA-256 `1d05c65cdb5edd336bece694711f670a6ef423ae35220ff2449c726956054e52`). I reran notebooks 01 to 06 on a copy with those two files in place. The gate still passes on all five published figures. Every ledger figure for 23 November to 6 December 2026 is unchanged; the claims that moved are counts that grow with the new week (7 to 13 December), such as weeks since 2023-24 (57 to 58) and days since November 2023 (399 to 406). The new ambulance file has three England totals that are not matched exactly, all on 12 December. `data/bronze` stays on the 10 December files the article was built from.
+
 ## Things the files do that the parser has to handle
 
 - **Sheet layouts change every winter.** 2021-22 has adult and paediatric G&A sheets but no total, so I add the two. Core and escalation beds start in 2023-24. The date row sits in a different place in the 2020-21 G&A and critical care sheets, and in the newer ambulance files a group label row sits between the date and the column label. The measure map in notebook 02 shows which column fed which measure in every winter.

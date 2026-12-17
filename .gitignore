@@ -23,3 +23,6 @@ _local/
 
 # --- Derived: notebook 02 rebuilds it from data/bronze ---
 data/silver/
+
+# --- Scratch folders for revision checks (new NHS files are recorded by hash in the README) ---
+data/_scratch*/

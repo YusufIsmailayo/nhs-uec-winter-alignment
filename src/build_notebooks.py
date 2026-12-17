@@ -493,7 +493,7 @@ sum_check['not_exact'] = (sum_check.cells * (1 - sum_check.exact_share)).round()
     ('on 2 Dec no trust with 50+ handovers had a higher share', str(int(tdays.loc[d('2026-12-02'), 'national_rank'])), '1'),
     ('...among trusts with 10+, only Wye Valley higher: 28 of 40', '; '.join(f"{r.org_name.split(' NHS')[0]}: {int(r.amb_v2_over60)} of {int(r.amb_v2_known)}" for r in td[(td.date == d('2026-12-02')) & (td.amb_v2_known >= 10) & (td.amb_v2_over60 / td.amb_v2_known > tdays.loc[d('2026-12-02'), 'h'])].itertuples()), 'Wye Valley: 28 of 40'),
     ('3 Dec: 27 of 105, 26%', f"{int(day.loc[d('2026-12-03'), 'amb_v2_over60'])} of {int(day.loc[d('2026-12-03'), 'amb_v2_known'])}, {tdays.loc[d('2026-12-03'), 'h']:.0%}", '27 of 105, 26%'),
-    ('about 100 handovers a day (W0 mean)', f"{day[day.index >= d('2026-11-30')].amb_v2_known.mean():.0f}", '98'),
+    ('about 100 handovers a day (W0 mean)', f"{day[(day.index >= d('2026-11-30')) & (day.index <= d('2026-12-06'))].amb_v2_known.mean():.0f}", '98'),
     ('trust rows: 26,180 daily England totals checked', f"{int(sum_check.cells.sum()):,}", '26,180'),
     ('...112 did not match exactly', str(int(sum_check.not_exact.sum())), '112'),
     ('...all in older ambulance files, none by more than four handovers',

@@ -53,8 +53,9 @@ inv = (long.groupby(['winter', 'source', 'sheet'])
 inv"""),
     ("md", "## Check 1: one value per trust, day and column\n"
            "I expect one exception. In 2020-21 two rows carry the code RYR, Western Sussex and University Hospitals "
-           "Sussex, because the two merged in April 2021 and the file already uses the new code for both. "
-           "I add the two rows together, which matches how every later winter reports the merged trust."),
+           "Sussex, because the merger took effect in April 2021 and the file already uses the new code for both. "
+           "The rows take turns: Western Sussex is filled in to 28 March 2021 and University Hospitals Sussex from "
+           "29 March. `c.trust_day` uses whichever row is filled in."),
     ("code", """prov = long[~long.org_code.isin([c.ENG_ALL, c.ENG_T1])]
 k = ['winter', 'source', 'sheet', 'metric', 'org_code', 'date']
 dups = prov[prov.duplicated(k, keep=False)]
@@ -104,6 +105,25 @@ trusts = td[~td.org_code.isin([c.ENG_ALL, c.ENG_T1])].reset_index(drop=True)
 assert not trusts.duplicated(['winter', 'org_code', 'date']).any()
 print(trusts.shape, england.shape)
 print({w: str(c.w0_monday(w).date()) for w in c.WINTERS})"""),
+    ("md", "## Check 3: the trust-day table still adds up to England\n"
+           "Check 2 tests the rows as parsed. This tests them again after I map and reshape them, because a trust can go missing "
+           "in between: RYR was once blank for all of 2020-21 and check 2 could not see it. Sitrep measures must match "
+           "exactly. Ambulance measures may be out by up to 10, the same allowance as check 2."),
+    ("code", """key, measures = ['winter', 'date', 'measure'], list(c.MEASURE_RULES)
+mine = trusts.melt(['winter', 'date'], measures, 'measure', 'mine').groupby(key).mine.sum(min_count=1)
+eng = england[england.org_code == c.ENG_ALL].melt(['winter', 'date'], measures, 'measure', 'england').set_index(key).england
+check = pd.concat([mine, eng], axis=1).dropna(how='all').reset_index()
+
+# The limit depends on which file fed the measure, and that can change between winters, so I look it up in the map.
+sources = mmap[['winter', 'measure', 'source']].drop_duplicates()
+check = check.merge(sources, on=['winter', 'measure'], how='left', validate='many_to_one')
+check['limit'] = check.source.map({'uec_sitrep': 0, 'ambulance': 10})
+check['gap'] = (check.mine - check.england).abs()
+
+# I ask for 'not within the limit' rather than 'over the limit': a blank on one side is neither, and must stop me too.
+bad = check[~(check.gap <= check.limit)]
+print(check.groupby('source').gap.agg(totals='size', not_exact=lambda g: int((g > 0).sum()), worst='max'))
+assert bad.empty, f'{len(bad)} daily totals do not add up to England:\\n{bad.head(10)}'"""),
     ("code", """# Full weeks (all seven days) per winter, on England's bed count. Weeks before W0 exist in only some winters.
 days = england[england.org_code == c.ENG_ALL].dropna(subset=['ga_occ']).groupby(['winter', 'week']).date.nunique()
 full = days[days == 7].reset_index().pivot_table(index='winter', columns='week', values='date', aggfunc='size')

@@ -1,0 +1,33 @@
+1. SaTH's flu per 100 G&A beds, week from 30 November 2026
+   as in the article:                    SaTH 3.9, median 5.0, rank 88 of 128
+   suspect zeros: 32 trust-days at 8 of 128 acute trusts
+      Blackpool Teaching Hospitals NHS Foundation Trust: 1
+      East Sussex Healthcare NHS Trust: 3
+      London North West University Healthcare NHS Trust: 4
+      Salisbury NHS Foundation Trust: 7
+      St George's University Hospitals NHS Foundation Trust: 6
+      Surrey and Sussex Healthcare NHS Trust: 4
+      The Dudley Group NHS Foundation Trust: 5
+      The Queen Elizabeth Hospital, King's Lynn, NHS Foundation Trust: 2
+   suspect days dropped:                 SaTH 3.9, median 5.1, rank 89 of 127
+   filled, average of either side:       SaTH 3.9, median 5.2, rank 90 of 128
+   filled, lower of either side:         SaTH 3.9, median 5.2, rank 90 of 128
+   every trust with any zero dropped:    SaTH 3.9, median 5.5, rank 86 of 109
+   SaTH's own weeks that were higher: 3 of 95; its own suspect zeros in any winter: 0
+
+2. Is 5,793 the highest week since flu beds were first counted? Average patients a day, England
+  week from  as filed  filled, average  filled, lower  filled, lower, 7 days  suspect trust-days
+26 Dec 2022     5,441            6,691          6,659                  6,323                 175
+30 Nov 2026     5,793            5,947          5,938                  5,938                  32
+07 Dec 2026     5,853            5,909          5,903                  5,903                  13
+02 Jan 2023     5,262            5,744          5,717                  5,627                 105
+30 Dec 2024     5,408            5,570          5,562                  5,549                  29
+14 Dec 2026     5,324            5,388          5,383                  5,383                  17
+
+3. Nothing filled: the 73 trusts with flu patients on every day of both weeks
+   week from 26 December 2022: 4,793; week from 30 November 2026: 3,712
+
+4. Christmas week 2022: 175 suspect trust-days at 37 trusts. The three that add most:
+   University Hospitals Birmingham NHS Foundation Trust: zero from 14 Nov 2022 to 29 Dec 2022, then 431 on 30 Dec
+   South Tyneside and Sunderland NHS Foundation Trust: zero from 14 Nov 2022 to 01 Jan 2023, then 217 on 02 Jan
+   County Durham and Darlington NHS Foundation Trust: zero from 14 Nov 2022 to 04 Jan 2023, then 115 on 05 Jan

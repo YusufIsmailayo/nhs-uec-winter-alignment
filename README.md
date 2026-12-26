@@ -61,7 +61,29 @@ The week to 13 December was first published as 5,699 flu patients a day, down fr
 - Among the 107 of 133 trusts with flu patients on every day of both weeks, the average went from 5,528 to 5,490: close to flat.
 - A zero can be real, mostly at small specialist trusts, and the files do not say which are missing returns.
 
-`data/bronze` and every figure in the article are unchanged. This check has not been carried through to the per-trust flu ranks above.
+`data/bronze` and the tables built from it are unchanged. The next section carries this through to the article's flu figures.
+
+### Correction, 26 December 2026: the flu record
+
+The first version of the article called 5,793 a day (30 November to 6 December 2026) "the highest weekly figure since flu beds were first counted in 2021". It should not be relied on, for two reasons:
+
+- **It has been overtaken.** The next week is now 5,853, after the 24 December revision.
+- **It may never have been the peak.** The week from 26 December 2022 is 5,441 in the file, but 37 trusts have zeros that week that look like missing returns. University Hospitals Birmingham is zero every day from 14 November to 29 December 2022, then 431 on 30 December.
+
+NHS England also described 5,793 as the highest daily average for any week it had recorded, in its [10 December release](https://www.england.nhs.uk/2026/12/huge-flu-jump-heaps-pressure-on-nhs/). The ledger row for this claim (1 of 95 weeks) is still correct for the totals as filed, so I have left it as it was.
+
+`python src/check_flu_zeros.py` tests this, after notebook 02 has built `data/silver`. Its output is in `data/revisions/flu-zeros-output.txt`. I call a zero suspect when the trust's typical count within 14 days either side, ignoring zeros, is 10 or more.
+
+| Average flu patients a day, England | Week from 26 Dec 2022 | Week from 30 Nov 2026 |
+|---|---|---|
+| As filed | 5,441 | 5,793 |
+| Suspect zeros filled, average of the nearest counts either side | 6,691 | 5,947 |
+| Filled with the lower of the two, only within 7 days of a real count | 6,323 | 5,938 |
+| Nothing filled: the 73 trusts with flu patients every day of both weeks | 4,793 | 3,712 |
+
+The filled figures are estimates that depend on my rule. The direction is the same in every version except the totals as filed.
+
+**SaTH's position holds.** It has no suspect zeros of its own. Its 3.9 per 100 beds and "only three of 95 weeks were higher" do not move. Its rank of 88th of 128 becomes 86th to 90th depending on the treatment (of 109 to 128 trusts), and the national median of 5.0 becomes 5.1 to 5.5. The ambulance handover findings come from a separate file and are not affected.
 
 ## Things the files do that the parser has to handle
 
@@ -74,6 +96,7 @@ The week to 13 December was first published as 5,699 flu patients a day, down fr
 - The 3 December 2026 file the headline came from has been replaced by the 10 December file and is not in the Internet Archive. The figures still rebuild exactly, so that week was not revised enough to move them, but I have not seen the original bytes.
 - The sitrep is management information with minimal validation, in NHS England's description, and each weekly file replaces the last, so earlier days can change. The ambulance guidance allows corrections for up to 14 days. The latest week in any file is the least settled.
 - Flu beds are beds occupied by patients with flu on the day, not admissions.
+- Some zeros in the flu sheets look like missing returns, most of all in December 2022. National flu totals as filed can be too low, and comparisons between winters are affected. See the correction above.
 - There are no flu figures for 2020-21; the flu sheet starts in 2021-22.
 - The rules in notebook 04 (100+ G&A beds for an acute trust, 50+ handovers for a handover rate, peers within 25% of SaTH's bed base) were set before ranking, but they are choices. A different peer band changes the peer ranks, not the national ones. The 50-handover minimum is applied per week for weekly rates and per day for daily ranks, so the daily national ranks only cover trusts with 50+ handovers that day. On 2 December 2026 SaTH is first on that basis; with no minimum, Wye Valley (28 of 40) and a trust with a single handover rank above it. Notebook 06 reruns the rankings under 16 alternative rules: denominators move with the acute-trust cut-off (121 to 130 trusts), but SaTH's positions hold, and the handover, flu and occupancy findings hold in every variant.
 - Daily handover rates rest on about 100 handovers a day at SaTH and are noisy. The ambulance guidance says the latest day may be incomplete when first submitted.

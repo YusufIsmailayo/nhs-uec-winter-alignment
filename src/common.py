@@ -182,7 +182,8 @@ def trust_day(long: pd.DataFrame, mmap: pd.DataFrame) -> pd.DataFrame:
     """One row per winter, org and date, one column per measure. A measure built from two columns is
     missing if either column is missing, rather than silently half-counted."""
     key, col = ["winter", "org_code", "date", "measure"], ["source", "sheet", "metric"]
-    m = long.merge(mmap, on=["winter"] + col)
+    # Each column in the files must feed one measure at most. If the map repeats one, I stop here.
+    m = long.merge(mmap, on=["winter"] + col, validate="many_to_one")
     # First I collapse repeated rows for the same trust, day and column. In 2020-21 two rows share the code RYR
     # and take turns: one is blank whenever the other is filled in. min_count=1 keeps a blank only if both are.
     cells = m.groupby(key + col)["value"].sum(min_count=1)

@@ -1,0 +1,30 @@
+Trust-days left blank or marked as missing in the flu sheet:
+   17 December file: none
+   24 December file: [('Royal National Orthopaedic Hospital NHS Trust', '2026-12-14')]
+
+1. England, average flu patients a day
+   week to 6 December: 17 December file 5,793, 24 December file 5,793
+   week to 13 December: 17 December file 5,699, 24 December file 5,853
+
+2. What changed: trust-days whose total moved, by week starting
+   2026-11-23: 0
+   2026-11-30: 0
+   2026-12-07: 44
+
+3. Zeros that became patients: 6 trusts, 18 trust-days, 1021 of the net 1079 patient-days added (95%)
+   St George's University Hospitals NHS Foundation Trust: 12-08: 0 to 56, 12-09: 0 to 37, 12-10: 0 to 38, 12-11: 0 to 29
+   University Hospitals of North Midlands NHS Trust: 12-12: 0 to 168, 12-13: 0 to 176
+   Mid Yorkshire Hospitals NHS Trust: 12-12: 0 to 44, 12-13: 0 to 47
+   Blackpool Teaching Hospitals NHS Foundation Trust: 12-12: 0 to 49, 12-13: 0 to 44
+   Manchester University NHS Foundation Trust: 12-13: 0 to 140
+   Salisbury NHS Foundation Trust: 12-07: 0 to 24, 12-08: 0 to 25, 12-09: 0 to 25, 12-10: 0 to 27, 12-11: 0 to 28, 12-12: 0 to 32, 12-13: 0 to 32
+
+4. The same trusts in the week to 6 December, 24 December file (not revised)
+   St George's University Hospitals NHS Foundation Trust: [69, 0, 0, 0, 0, 0, 0]
+   Blackpool Teaching Hospitals NHS Foundation Trust: [31, 38, 47, 59, 56, 51, 0]
+   Salisbury NHS Foundation Trust: [0, 0, 0, 0, 0, 0, 0]
+
+5. Trusts with flu patients on every day of both weeks: 107 of 133
+   week to 6 December 5,528, week to 13 December 5,490, change -37 (-0.7%)
+
+Limit: a zero can be real, mostly at small specialist trusts. The files do not say which zeros are missing returns.

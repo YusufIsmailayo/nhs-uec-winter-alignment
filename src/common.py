@@ -181,10 +181,16 @@ def build_measure_map(long: pd.DataFrame) -> pd.DataFrame:
 def trust_day(long: pd.DataFrame, mmap: pd.DataFrame) -> pd.DataFrame:
     """One row per winter, org and date, one column per measure. A measure built from two columns is
     missing if either column is missing, rather than silently half-counted."""
-    m = long.merge(mmap, on=["winter", "source", "sheet", "metric"])
-    g = m.groupby(["winter", "org_code", "date", "measure"])
-    agg = g["value"].agg(lambda s: s.sum() if s.notna().all() else np.nan)
-    wide = agg.unstack("measure").reset_index()
+    key, col = ["winter", "org_code", "date", "measure"], ["source", "sheet", "metric"]
+    m = long.merge(mmap, on=["winter"] + col)
+    # First I collapse repeated rows for the same trust, day and column. In 2020-21 two rows share the code RYR
+    # and take turns: one is blank whenever the other is filled in. min_count=1 keeps a blank only if both are.
+    cells = m.groupby(key + col)["value"].sum(min_count=1)
+    # Then I add up the columns, and keep the total only if I have as many as the measure map says I need.
+    got = cells.groupby(level=key).agg(["sum", "count"])
+    need = mmap.groupby(["winter", "measure"]).size().rename("need")
+    got = got.join(need, on=["winter", "measure"])
+    wide = got["sum"].where(got["count"] == got["need"]).unstack("measure").reset_index()
     names = (long[~long.org_code.isin([ENG_ALL, ENG_T1])]
              .sort_values("date").groupby("org_code")[["org_name", "region"]].last())
     wide = wide.merge(names, left_on="org_code", right_index=True, how="left")

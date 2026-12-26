@@ -54,7 +54,7 @@ NHS England's 17 December files replace the 2026-27 workbooks: UEC sitrep `Web-F
 
 - **Sheet layouts change every winter.** 2021-22 has adult and paediatric G&A sheets but no total, so I add the two. Core and escalation beds start in 2023-24. The date row sits in a different place in the 2020-21 G&A and critical care sheets, and in the newer ambulance files a group label row sits between the date and the column label. The measure map in notebook 02 shows which column fed which measure in every winter.
 - **Ambulance handovers change definition.** To 2022-23 the sitrep counts arrivals by ambulance and delays over 60 minutes. From 2023-24 a separate collection counts all handovers, ED and non-ED, with the share over 60 minutes of those with a known time. I keep these as two measures (`amb_v1_*`, `amb_v2_*`) and do not join them into one series.
-- **Mergers.** In 2022-23 Yeovil's code carries a footnote marker (`RA4*`); missing it made the trust rows about 375 beds short of the England total on 139 of 140 days. In 2020-21 two Sussex trusts share the code RYR ahead of their April 2021 merger; I add them, matching later winters.
+- **Mergers.** In 2022-23 Yeovil's code carries a footnote marker (`RA4*`); missing it made the trust rows about 375 beds short of the England total on 139 of 140 days. In 2020-21 two rows share the code RYR and take turns: Western Sussex is filled in to 28 March 2021 and University Hospitals Sussex from 29 March. I use whichever row is filled in, so RYR runs through the whole winter. Brighton and Sussex (RXH), the other half of the merger, keeps its own row to 28 March, so RYR is not like for like with later winters before then.
 
 ## Limits
 
